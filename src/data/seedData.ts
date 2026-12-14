@@ -1,0 +1,667 @@
+import type { AttendanceRecord, AttendanceStatus, Student, Subject } from '../types/attendance';
+
+export const SEED_SUBJECTS: Subject[] = [
+  {
+    id: 'sub_cs501',
+    code: 'CS501',
+    name: 'Distributed Systems',
+    department: 'CSE',
+    semester: 5,
+    credits: 4,
+  },
+  {
+    id: 'sub_cs502',
+    code: 'CS502',
+    name: 'Operating Systems',
+    department: 'CSE',
+    semester: 5,
+    credits: 4,
+  },
+  {
+    id: 'sub_cs503',
+    code: 'CS503',
+    name: 'Machine Learning',
+    department: 'CSE',
+    semester: 5,
+    credits: 3,
+  },
+  {
+    id: 'sub_cs301',
+    code: 'CS301',
+    name: 'Data Structures & Algorithms',
+    department: 'CSE',
+    semester: 3,
+    credits: 4,
+  },
+  {
+    id: 'sub_cs302',
+    code: 'CS302',
+    name: 'Database Management Systems',
+    department: 'CSE',
+    semester: 3,
+    credits: 4,
+  },
+  {
+    id: 'sub_ec501',
+    code: 'EC501',
+    name: 'Digital Signal Processing',
+    department: 'ECE',
+    semester: 5,
+    credits: 4,
+  },
+  {
+    id: 'sub_ec502',
+    code: 'EC502',
+    name: 'VLSI Design',
+    department: 'ECE',
+    semester: 5,
+    credits: 3,
+  },
+  {
+    id: 'sub_it501',
+    code: 'IT501',
+    name: 'Cloud Architecture',
+    department: 'IT',
+    semester: 5,
+    credits: 4,
+  },
+];
+
+const NOW_ISO = '2026-12-01T09:00:00.000Z';
+
+export const SEED_STUDENTS: Student[] = [
+  // CSE Semester 5 Section A (7 students)
+  {
+    id: 'stu_01',
+    studentId: 'CS24-001',
+    name: 'Aarav Sharma',
+    department: 'CSE',
+    semester: 5,
+    section: 'A',
+    email: 'aarav.sharma@campus.edu',
+    subjectIds: ['sub_cs501', 'sub_cs502', 'sub_cs503'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+  {
+    id: 'stu_02',
+    studentId: 'CS24-002',
+    name: 'Ananya Iyer',
+    department: 'CSE',
+    semester: 5,
+    section: 'A',
+    email: 'ananya.iyer@campus.edu',
+    subjectIds: ['sub_cs501', 'sub_cs502', 'sub_cs503'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+  {
+    id: 'stu_03',
+    studentId: 'CS24-003',
+    name: 'Rohan Verma',
+    department: 'CSE',
+    semester: 5,
+    section: 'A',
+    email: 'rohan.verma@campus.edu',
+    subjectIds: ['sub_cs501', 'sub_cs502', 'sub_cs503'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+  {
+    id: 'stu_04',
+    studentId: 'CS24-004',
+    name: 'Meera Nair',
+    department: 'CSE',
+    semester: 5,
+    section: 'A',
+    email: 'meera.nair@campus.edu',
+    subjectIds: ['sub_cs501', 'sub_cs502', 'sub_cs503'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+  {
+    id: 'stu_05',
+    studentId: 'CS24-005',
+    name: 'Kabir Malhotra',
+    department: 'CSE',
+    semester: 5,
+    section: 'A',
+    email: 'kabir.malhotra@campus.edu',
+    subjectIds: ['sub_cs501', 'sub_cs502', 'sub_cs503'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+  {
+    id: 'stu_06',
+    studentId: 'CS24-006',
+    name: 'Diya Kulkarni',
+    department: 'CSE',
+    semester: 5,
+    section: 'A',
+    email: 'diya.kulkarni@campus.edu',
+    subjectIds: ['sub_cs501', 'sub_cs502', 'sub_cs503'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+  {
+    id: 'stu_07',
+    studentId: 'CS24-007',
+    name: 'Siddharth Rao',
+    department: 'CSE',
+    semester: 5,
+    section: 'A',
+    email: 'siddharth.rao@campus.edu',
+    subjectIds: ['sub_cs501', 'sub_cs502', 'sub_cs503'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+  // CSE Semester 5 Section B (3 students)
+  {
+    id: 'stu_08',
+    studentId: 'CS24-041',
+    name: 'Priya Chatterjee',
+    department: 'CSE',
+    semester: 5,
+    section: 'B',
+    email: 'priya.chatterjee@campus.edu',
+    subjectIds: ['sub_cs501', 'sub_cs502', 'sub_cs503'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+  {
+    id: 'stu_09',
+    studentId: 'CS24-042',
+    name: 'Vikram Aditya',
+    department: 'CSE',
+    semester: 5,
+    section: 'B',
+    email: 'vikram.aditya@campus.edu',
+    subjectIds: ['sub_cs501', 'sub_cs502', 'sub_cs503'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+  {
+    id: 'stu_10',
+    studentId: 'CS24-043',
+    name: 'Neha Deshmukh',
+    department: 'CSE',
+    semester: 5,
+    section: 'B',
+    email: 'neha.deshmukh@campus.edu',
+    subjectIds: ['sub_cs501', 'sub_cs502', 'sub_cs503'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+  // CSE Semester 3 Section A (3 students)
+  {
+    id: 'stu_11',
+    studentId: 'CS25-011',
+    name: 'Ishaan Gupta',
+    department: 'CSE',
+    semester: 3,
+    section: 'A',
+    email: 'ishaan.gupta@campus.edu',
+    subjectIds: ['sub_cs301', 'sub_cs302'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+  {
+    id: 'stu_12',
+    studentId: 'CS25-012',
+    name: 'Tanya Sen',
+    department: 'CSE',
+    semester: 3,
+    section: 'A',
+    email: 'tanya.sen@campus.edu',
+    subjectIds: ['sub_cs301', 'sub_cs302'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+  {
+    id: 'stu_13',
+    studentId: 'CS25-013',
+    name: 'Arjun Menon',
+    department: 'CSE',
+    semester: 3,
+    section: 'A',
+    email: 'arjun.menon@campus.edu',
+    subjectIds: ['sub_cs301', 'sub_cs302'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+  // ECE & IT Semester 5 Section A (3 students)
+  {
+    id: 'stu_14',
+    studentId: 'EC24-008',
+    name: 'Kavya Krishnan',
+    department: 'ECE',
+    semester: 5,
+    section: 'A',
+    email: 'kavya.krishnan@campus.edu',
+    subjectIds: ['sub_ec501', 'sub_ec502'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+  {
+    id: 'stu_15',
+    studentId: 'EC24-009',
+    name: 'Devansh Joshi',
+    department: 'ECE',
+    semester: 5,
+    section: 'A',
+    email: 'devansh.joshi@campus.edu',
+    subjectIds: ['sub_ec501', 'sub_ec502'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+  {
+    id: 'stu_16',
+    studentId: 'IT24-014',
+    name: 'Sanya Kapoor',
+    department: 'IT',
+    semester: 5,
+    section: 'A',
+    email: 'sanya.kapoor@campus.edu',
+    subjectIds: ['sub_it501'],
+    createdAt: NOW_ISO,
+    updatedAt: NOW_ISO,
+  },
+];
+
+function makeRecord(
+  index: number,
+  studentId: string,
+  subjectId: string,
+  semester: number,
+  section: string,
+  date: string,
+  status: AttendanceStatus,
+  remarks?: string
+): AttendanceRecord {
+  return {
+    id: `att_seed_${String(index).padStart(3, '0')}`,
+    studentId,
+    subjectId,
+    semester,
+    section,
+    date,
+    status,
+    remarks,
+    updatedAt: `${date}T10:30:00.000Z`,
+  };
+}
+
+// Curated pattern across Nov & Dec 2026 producing high attendance, PL/E/L examples,
+// and clear <45% alert students (stu_03, stu_05, stu_10, stu_15).
+const RAW_SEED_MATRIX: Array<{
+  studentId: string;
+  subjectId: string;
+  semester: number;
+  section: string;
+  entries: Array<[string, AttendanceStatus, string?]>;
+}> = [
+  // CS501 Distributed Systems (Sem 5, Sec A) across 8 dates
+  {
+    studentId: 'stu_01',
+    subjectId: 'sub_cs501',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-16', 'P'],
+      ['2026-11-20', 'P'],
+      ['2026-11-24', 'P'],
+      ['2026-11-28', 'L', 'Arrived 10 mins late'],
+      ['2026-12-01', 'P'],
+      ['2026-12-05', 'P'],
+      ['2026-12-10', 'P'],
+      ['2026-12-14', 'P'],
+    ],
+  },
+  {
+    studentId: 'stu_02',
+    subjectId: 'sub_cs501',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-16', 'P'],
+      ['2026-11-20', 'PL', 'Cloud FinOps winter internship'],
+      ['2026-11-24', 'PL', 'Cloud FinOps winter internship'],
+      ['2026-11-28', 'P'],
+      ['2026-12-01', 'P'],
+      ['2026-12-05', 'E', 'National Hackathon finalist'],
+      ['2026-12-10', 'P'],
+      ['2026-12-14', 'PL', 'Internship milestone review'],
+    ],
+  },
+  {
+    // Intentionally below 45% (2/8 = 25.0%)
+    studentId: 'stu_03',
+    subjectId: 'sub_cs501',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-16', 'A'],
+      ['2026-11-20', 'A'],
+      ['2026-11-24', 'P'],
+      ['2026-11-28', 'A'],
+      ['2026-12-01', 'A'],
+      ['2026-12-05', 'A'],
+      ['2026-12-10', 'P'],
+      ['2026-12-14', 'A'],
+    ],
+  },
+  {
+    studentId: 'stu_04',
+    subjectId: 'sub_cs501',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-16', 'P'],
+      ['2026-11-20', 'E', 'IEEE Student Chapter Symposium'],
+      ['2026-11-24', 'P'],
+      ['2026-11-28', 'P'],
+      ['2026-12-01', 'A'],
+      ['2026-12-05', 'P'],
+      ['2026-12-10', 'P'],
+      ['2026-12-14', 'E', 'University Tech Fest coordinator'],
+    ],
+  },
+  {
+    // Intentionally below 45% (3/8 = 37.5%)
+    studentId: 'stu_05',
+    subjectId: 'sub_cs501',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-16', 'A'],
+      ['2026-11-20', 'L', 'Traffic delay'],
+      ['2026-11-24', 'A'],
+      ['2026-11-28', 'A'],
+      ['2026-12-01', 'P'],
+      ['2026-12-05', 'A'],
+      ['2026-12-10', 'A'],
+      ['2026-12-14', 'L', 'Joined mid-lecture'],
+    ],
+  },
+  {
+    studentId: 'stu_06',
+    subjectId: 'sub_cs501',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-16', 'P'],
+      ['2026-11-20', 'P'],
+      ['2026-11-24', 'A'],
+      ['2026-11-28', 'P'],
+      ['2026-12-01', 'P'],
+      ['2026-12-05', 'P'],
+      ['2026-12-10', 'L'],
+      ['2026-12-14', 'P'],
+    ],
+  },
+  {
+    studentId: 'stu_07',
+    subjectId: 'sub_cs501',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-16', 'P'],
+      ['2026-11-20', 'A'],
+      ['2026-11-24', 'P'],
+      ['2026-11-28', 'P'],
+      ['2026-12-01', 'A'],
+      ['2026-12-05', 'P'],
+      ['2026-12-10', 'A'],
+      ['2026-12-14', 'P'],
+    ],
+  },
+
+  // CS502 Operating Systems (Sem 5, Sec A) across 4 dates
+  {
+    studentId: 'stu_01',
+    subjectId: 'sub_cs502',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-18', 'P'],
+      ['2026-11-25', 'P'],
+      ['2026-12-03', 'P'],
+      ['2026-12-11', 'P'],
+    ],
+  },
+  {
+    studentId: 'stu_02',
+    subjectId: 'sub_cs502',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-18', 'PL'],
+      ['2026-11-25', 'P'],
+      ['2026-12-03', 'P'],
+      ['2026-12-11', 'P'],
+    ],
+  },
+  {
+    studentId: 'stu_03',
+    subjectId: 'sub_cs502',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-18', 'A'],
+      ['2026-11-25', 'A'],
+      ['2026-12-03', 'P'],
+      ['2026-12-11', 'A'],
+    ],
+  },
+  {
+    studentId: 'stu_04',
+    subjectId: 'sub_cs502',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-18', 'P'],
+      ['2026-11-25', 'P'],
+      ['2026-12-03', 'E'],
+      ['2026-12-11', 'P'],
+    ],
+  },
+  {
+    studentId: 'stu_05',
+    subjectId: 'sub_cs502',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-18', 'A'],
+      ['2026-11-25', 'P'],
+      ['2026-12-03', 'A'],
+      ['2026-12-11', 'A'],
+    ],
+  },
+  {
+    studentId: 'stu_06',
+    subjectId: 'sub_cs502',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-18', 'P'],
+      ['2026-11-25', 'P'],
+      ['2026-12-03', 'A'],
+      ['2026-12-11', 'P'],
+    ],
+  },
+  {
+    studentId: 'stu_07',
+    subjectId: 'sub_cs502',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-18', 'P'],
+      ['2026-11-25', 'A'],
+      ['2026-12-03', 'P'],
+      ['2026-12-11', 'P'],
+    ],
+  },
+
+  // CS503 Machine Learning (Sem 5, Sec A) across 3 dates
+  {
+    studentId: 'stu_01',
+    subjectId: 'sub_cs503',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-22', 'P'],
+      ['2026-12-06', 'P'],
+      ['2026-12-12', 'P'],
+    ],
+  },
+  {
+    studentId: 'stu_02',
+    subjectId: 'sub_cs503',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-22', 'P'],
+      ['2026-12-06', 'PL'],
+      ['2026-12-12', 'P'],
+    ],
+  },
+  {
+    studentId: 'stu_03',
+    subjectId: 'sub_cs503',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-22', 'A'],
+      ['2026-12-06', 'A'],
+      ['2026-12-12', 'L'],
+    ],
+  },
+
+  // CSE Sem 5 Section B (CS501)
+  {
+    studentId: 'stu_08',
+    subjectId: 'sub_cs501',
+    semester: 5,
+    section: 'B',
+    entries: [
+      ['2026-11-19', 'P'],
+      ['2026-12-02', 'P'],
+      ['2026-12-09', 'PL'],
+      ['2026-12-14', 'P'],
+    ],
+  },
+  {
+    studentId: 'stu_09',
+    subjectId: 'sub_cs501',
+    semester: 5,
+    section: 'B',
+    entries: [
+      ['2026-11-19', 'P'],
+      ['2026-12-02', 'A'],
+      ['2026-12-09', 'P'],
+      ['2026-12-14', 'P'],
+    ],
+  },
+  {
+    // Below 45% (1/4 = 25%)
+    studentId: 'stu_10',
+    subjectId: 'sub_cs501',
+    semester: 5,
+    section: 'B',
+    entries: [
+      ['2026-11-19', 'A'],
+      ['2026-12-02', 'A'],
+      ['2026-12-09', 'P'],
+      ['2026-12-14', 'A'],
+    ],
+  },
+
+  // CSE Sem 3 Section A (CS301)
+  {
+    studentId: 'stu_11',
+    subjectId: 'sub_cs301',
+    semester: 3,
+    section: 'A',
+    entries: [
+      ['2026-11-21', 'P'],
+      ['2026-12-04', 'P'],
+      ['2026-12-12', 'P'],
+    ],
+  },
+  {
+    studentId: 'stu_12',
+    subjectId: 'sub_cs301',
+    semester: 3,
+    section: 'A',
+    entries: [
+      ['2026-11-21', 'P'],
+      ['2026-12-04', 'E', 'Inter-college coding contest'],
+      ['2026-12-12', 'P'],
+    ],
+  },
+  {
+    studentId: 'stu_13',
+    subjectId: 'sub_cs301',
+    semester: 3,
+    section: 'A',
+    entries: [
+      ['2026-11-21', 'A'],
+      ['2026-12-04', 'L'],
+      ['2026-12-12', 'A'],
+    ],
+  },
+
+  // ECE Sem 5 Section A (EC501)
+  {
+    studentId: 'stu_14',
+    subjectId: 'sub_ec501',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-17', 'P'],
+      ['2026-12-01', 'P'],
+      ['2026-12-10', 'P'],
+    ],
+  },
+  {
+    // Below 45% (1/3 = 33.3%)
+    studentId: 'stu_15',
+    subjectId: 'sub_ec501',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-17', 'A'],
+      ['2026-12-01', 'A'],
+      ['2026-12-10', 'P'],
+    ],
+  },
+
+  // IT Sem 5 Section A (IT501)
+  {
+    studentId: 'stu_16',
+    subjectId: 'sub_it501',
+    semester: 5,
+    section: 'A',
+    entries: [
+      ['2026-11-23', 'P'],
+      ['2026-12-07', 'PL', 'DevOps Internship'],
+      ['2026-12-13', 'P'],
+    ],
+  },
+];
+
+let recordCounter = 1;
+export const SEED_ATTENDANCE: AttendanceRecord[] = RAW_SEED_MATRIX.flatMap((group) =>
+  group.entries.map(([date, status, remarks]) =>
+    makeRecord(
+      recordCounter++,
+      group.studentId,
+      group.subjectId,
+      group.semester,
+      group.section,
+      date,
+      status,
+      remarks
+    )
+  )
+);
